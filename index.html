@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celine & Lina's Bluey Birthday Party!</title>
+<meta property="og:title" content="You're invited to Celine & Lina's Bluey Birthday!">
+<meta property="og:image" content="images/girls-with-bluey-bingo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #7fb3e6;
+    --deep: #3b4a8f;
+    --orange: #f5a25d;
+    --cream: #fff6d9;
+    --pink: #ff8fb1;
+    --yellow: #ffd966;
+    --ink: #2f3a66;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    background-image: radial-gradient(circle, #ffe9a8 2px, transparent 2.5px);
+    background-size: 28px 28px;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+  h1, h2 { font-family: 'Baloo 2', 'Fredoka', sans-serif; line-height: 1.05; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* Bunting */
+  .bunting { height: 56px; width: 100%; display: block; }
+
+  /* Banner */
+  .banner {
+    display: block; width: 100%; aspect-ratio: 3 / 2; max-height: 340px; object-fit: cover;
+    object-position: center 30%; border-radius: 28px; border: 5px solid #fff;
+    box-shadow: 0 8px 0 rgba(59,74,143,.15); margin-top: 4px; transform: rotate(-.6deg);
+  }
+  /* Hero */
+  .hero { text-align: center; padding: 0 0 16px; margin-top: -14px; position: relative; }
+  .pill {
+    display: inline-block; background: var(--pink); color: #fff; font-weight: 600;
+    padding: 6px 18px; border-radius: 999px; letter-spacing: .08em; text-transform: uppercase;
+    font-size: .85rem; transform: rotate(-2deg); box-shadow: 0 3px 0 #e0678f;
+  }
+  h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); color: var(--deep); margin: 14px 0 6px; }
+  h1 .amp { color: var(--orange); }
+  h1 .name:first-child { color: var(--pink); }
+  h1 .name:last-child { color: #4f9ad6; }
+  .ages { font-size: 1.15rem; font-weight: 500; }
+  .ages b {
+    display: inline-block; min-width: 1.9em; padding: 0 .3em; margin: 0 .1em; line-height: 1.9em;
+    border-radius: 50%; background: var(--deep); color: #fff; font-family: 'Baloo 2'; font-size: 1.3em;
+    box-shadow: 0 3px 0 rgba(59,74,143,.3);
+  }
+  .hero-img {
+    width: min(340px, 80%); margin: 18px auto 0; display: block;
+    background: #fff; border-radius: 50%; padding: 14px 14px 0;
+    border: 6px solid var(--blue); box-shadow: 0 8px 0 rgba(59,74,143,.15);
+    aspect-ratio: 1; object-fit: contain; animation: bob 3s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(1.5deg); } }
+
+  /* Cards */
+  .card {
+    background: #fff; border-radius: 28px; padding: 24px 22px; margin-top: 20px;
+    border: 4px solid var(--blue); box-shadow: 0 6px 0 rgba(59,74,143,.12);
+  }
+  .card h2 { font-size: 1.7rem; color: var(--deep); margin-bottom: 10px; }
+  .card.orange { border-color: var(--orange); }
+  .card.pink { border-color: var(--pink); }
+  .card.yellow { border-color: var(--yellow); background: #fffbe8; }
+
+  .when { display: flex; gap: 12px; flex-wrap: wrap; }
+  .when > div { flex: 1 1 200px; background: #eef6ff; border-radius: 18px; padding: 14px 16px; }
+  .label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b7bb5; }
+  .big { font-family: 'Baloo 2'; font-size: 1.5rem; color: var(--deep); font-weight: 800; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    background: var(--orange); color: #fff; border: 0; border-radius: 999px;
+    padding: 12px 22px; box-shadow: 0 4px 0 #d27f36; transition: transform .1s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #d27f36; }
+  .btn.blue { background: #4f9ad6; box-shadow: 0 4px 0 #3578b0; }
+  .btn.pink { background: var(--pink); box-shadow: 0 4px 0 #e0678f; }
+  .btn.big-btn { font-size: 1.2rem; padding: 14px 30px; }
+
+  .socks { display: flex; align-items: center; gap: 14px; }
+  .socks .emoji { font-size: 3rem; }
+  .socks p { font-size: 1.15rem; }
+  .socks strong { color: var(--deep); font-size: 1.3rem; }
+
+  .map {
+    width: 100%; height: 240px; border: 0; border-radius: 18px; margin-top: 14px;
+  }
+  .small { font-size: .95rem; opacity: .85; margin-top: 8px; }
+
+  .duo { width: min(260px, 70%); display: block; margin: 8px auto 0; }
+  .rsvp { text-align: center; }
+  .rsvp p { margin-bottom: 6px; }
+
+  footer { text-align: center; padding: 24px 16px 40px; font-size: .95rem; }
+  footer a { color: var(--deep); }
+
+  /* Confetti */
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .confetti i {
+    position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  main { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { .confetti { display: none; } .hero-img { animation: none; } }
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<svg class="bunting" viewBox="0 0 640 56" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 4 Q320 40 640 4" fill="none" stroke="#c9b98a" stroke-width="2"/>
+  <g>
+    <polygon points="20,8 60,16 36,52" fill="#7fb3e6"/>
+    <polygon points="100,18 140,24 118,56" fill="#f5a25d"/>
+    <polygon points="180,24 220,28 198,58" fill="#ff8fb1"/>
+    <polygon points="260,28 300,30 280,60" fill="#ffd966"/>
+    <polygon points="340,30 380,28 360,60" fill="#7fb3e6"/>
+    <polygon points="420,28 460,24 442,58" fill="#f5a25d"/>
+    <polygon points="500,22 540,18 522,56" fill="#ff8fb1"/>
+    <polygon points="580,14 620,8 604,52" fill="#ffd966"/>
+  </g>
+</svg>
+
+<main>
+  <img class="banner" src="images/girls-with-bluey-bingo.png" alt="Celine and Lina sitting on a brick wall with Bingo and Bluey">
+  <section class="hero">
+    <span class="pill">You're Invited!</span>
+    <h1><span class="name">Celine</span> <span class="amp">&</span> <span class="name">Lina</span></h1>
+    <p class="ages">are turning <b>5</b> and <b>3</b> 🎉</p>
+    <p style="margin-top:18px;font-size:1.2rem;font-weight:500">Come bounce, jump &amp; play at our Bluey birthday party!</p>
+  </section>
+
+  <section class="card" id="when">
+    <h2>📅 When</h2>
+    <div class="when">
+      <div><div class="label">Date</div><div class="big">Saturday, Jan 23</div></div>
+      <div><div class="label">Time</div><div class="big">2:00 – 4:00 PM</div></div>
+    </div>
+    <div class="btns"><button class="btn blue" id="addCal">Add to calendar</button></div>
+  </section>
+
+  <section class="card orange" id="where">
+    <h2>📍 Where</h2>
+    <div class="big"><a href="https://www.jumpinjaxkids.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:4px">Jumpin' Jax</a></div>
+    <p>600 Winters Ave, Paramus, NJ 07652</p>
+    <p class="small">Right by the Paramus Park Mall &amp; Fashion Center, off Garden State Pkwy / Route 17.</p>
+    <iframe class="map" title="Map to Jumpin' Jax" loading="lazy"
+      src="https://www.google.com/maps?q=600+Winters+Ave,+Paramus,+NJ+07652&output=embed"></iframe>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=600+Winters+Ave,+Paramus,+NJ+07652">Get directions</a>
+    </div>
+  </section>
+
+  <section class="card yellow">
+    <div class="socks">
+      <div class="emoji">🧦</div>
+      <p><strong>Don't forget your socks!</strong><br>Everyone jumps in socks — including grown-ups.</p>
+    </div>
+  </section>
+
+  <section class="card pink">
+    <h2>✍️ Sign the waiver</h2>
+    <p>Save time at the door! Every jumper needs a signed waiver before the party.</p>
+    <div class="btns">
+      <a class="btn pink" target="_blank" rel="noopener" href="https://jumpinjaxkids.com/waiver-form/">Sign waiver online</a>
+    </div>
+  </section>
+
+  <section class="card rsvp">
+    <h2>💌 RSVP</h2>
+    <p>Please let us know if you can make it!</p>
+    <img class="duo" src="images/bluey1.jpeg" alt="Bingo reaching for a party bag while Bluey wears a party hat">
+    <div class="btns" style="justify-content:center">
+      <a class="btn big-btn" id="rsvpBtn" href="#">RSVP</a>
+    </div>
+    <p class="small">Questions about the venue? Call Jumpin' Jax at <a href="tel:2012613000">201-261-3000</a></p>
+  </section>
+</main>
+
+<footer>
+  Made with 💙🧡 for Celine &amp; Lina
+</footer>
+
+<script>
+  // ====== EDIT ME ======
+  const RSVP_PHONE = '';            // e.g. '2015551234' → opens a text message
+  const RSVP_EMAIL = '';            // used if no phone, e.g. 'you@example.com'
+  const RSVP_BY = '';               // e.g. 'January 30'
+  // Party: Sat Jan 23, 2027, 2–4pm (Eastern)
+  const START = '20270123T140000', END = '20270123T160000';
+  // =====================
+
+  // RSVP link
+  const rsvp = document.getElementById('rsvpBtn');
+  const msg = encodeURIComponent("Hi! We'll be at Celine & Lina's Bluey birthday party! Number of guests: ");
+  if (RSVP_PHONE) rsvp.href = `sms:${RSVP_PHONE}?&body=${msg}`;
+  else if (RSVP_EMAIL) rsvp.href = `mailto:${RSVP_EMAIL}?subject=${encodeURIComponent("RSVP: Celine & Lina's Birthday")}&body=${msg}`;
+  else { rsvp.style.display = 'none'; }
+  if (RSVP_BY && rsvp.style.display !== 'none') rsvp.insertAdjacentHTML('afterend', '');
+  if (RSVP_BY) document.querySelector('.rsvp p').textContent = `Please let us know by ${RSVP_BY}!`;
+
+  // Add to calendar (.ics)
+  document.getElementById('addCal').onclick = () => {
+    const ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bluey Party//EN','BEGIN:VEVENT',
+      'UID:bluey-party-2027@invite',
+      'DTSTAMP:20261216T000000Z',
+      `DTSTART;TZID=America/New_York:${START}`,
+      `DTEND;TZID=America/New_York:${END}`,
+      "SUMMARY:Celine & Lina's Bluey Birthday Party",
+      "LOCATION:Jumpin' Jax\\, 600 Winters Ave\\, Paramus\\, NJ 07652",
+      'DESCRIPTION:Wear socks (grown-ups too!) and sign the waiver: https://jumpinjaxkids.com/waiver-form/',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'}));
+    a.download = 'bluey-party.ics';
+    a.click();
+  };
+
+  // Confetti
+  const colors = ['#7fb3e6','#f5a25d','#ff8fb1','#ffd966','#3b4a8f'];
+  const box = document.getElementById('confetti');
+  for (let i = 0; i < 28; i++) {
+    const c = document.createElement('i');
+    c.style.left = Math.random()*100 + '%';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (6 + Math.random()*8) + 's';
+    c.style.animationDelay = (-Math.random()*12) + 's';
+    box.appendChild(c);
+  }
+</script>
+</body>
+</html>
